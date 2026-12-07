@@ -1,0 +1,691 @@
+{
+ "component": "borunte_brtirus0707a",
+ "owner": "software",
+ "frame": "world",
+ "units": "mm, degrees",
+ "confidence": "link dimensions measured (fitted to 48 controller readbacks, matched within 0.004 mm); envelopes estimate; limits as marked",
+ "source": "weldcell.kinematics.model (toolbox); regenerate with `python -m weldcell.cell`",
+ "convention": "Each joint: a point on its axis and a direction, in world, at ALL-ZERO joints. A positive joint angle is a right-handed rotation about that direction. Chain order J1..J6; each joint carries every axis and link after it.",
+ "link_dimensions_mm": {
+  "j2_height_above_world_z0": 444.5,
+  "j1_to_j2_offset": 49.94,
+  "upper_arm": 349.99,
+  "elbow_offset": 42.51,
+  "forearm_to_wrist_centre": 364.06,
+  "wrist_centre_to_flange_origin": 117.0,
+  "arm_plane_y_offset": -0.29
+ },
+ "joints": [
+  {
+   "joint": "J1",
+   "point": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "positive": "counter-clockwise seen from above; J1 = 0 points the arm along world +X"
+  },
+  {
+   "joint": "J2",
+   "point": [
+    49.94,
+    -0.29,
+    444.5
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "positive": "upper arm leans BACK (toward -X at J1 = 0); negative leans it forward. 0 = upper arm vertical"
+  },
+  {
+   "joint": "J3",
+   "point": [
+    49.94,
+    -0.29,
+    794.49
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "positive": "forearm rises. 0 = forearm horizontal when J2 = 0 (the forearm's angle above horizontal is J2 + J3)"
+  },
+  {
+   "joint": "J4",
+   "point": [
+    49.94,
+    -0.29,
+    837.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "positive": "right-handed about the forearm axis, looking from the elbow toward the wrist"
+  },
+  {
+   "joint": "J5",
+   "point": [
+    414.0,
+    -0.29,
+    837.0
+   ],
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "positive": "flange tilts up. J5 = 0 is the wrist singularity (J4 and J6 axes in line)"
+  },
+  {
+   "joint": "J6",
+   "point": [
+    414.0,
+    -0.29,
+    837.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "positive": "right-handed about the flange axis, looking out of the flange"
+  }
+ ],
+ "limits_deg": {
+  "datasheet": {
+   "values": [
+    [
+     -174,
+     174
+    ],
+    [
+     -125,
+     85
+    ],
+    [
+     -60,
+     175
+    ],
+    [
+     -180,
+     180
+    ],
+    [
+     -120,
+     120
+    ],
+    [
+     -360,
+     360
+    ]
+   ],
+   "confidence": "datasheet"
+  },
+  "planning": {
+   "values": [
+    [
+     -170.0,
+     170.0
+    ],
+    [
+     -100.0,
+     70.0
+    ],
+    [
+     -50.0,
+     150.0
+    ],
+    [
+     -160.0,
+     160.0
+    ],
+    [
+     -115.0,
+     115.0
+    ],
+    [
+     -270.0,
+     270.0
+    ]
+   ],
+   "confidence": "estimate",
+   "note": "USE THESE for the cell checks. Datasheet travel pulled in; replace with the controller's soft limits when they are read off the pendant (toolbox measurement 3)."
+  },
+  "community_soft_limits": {
+   "values": [
+    [
+     -155,
+     155
+    ],
+    [
+     -105,
+     75
+    ],
+    [
+     -45,
+     160
+    ],
+    [
+     -160,
+     160
+    ],
+    [
+     -100,
+     100
+    ],
+    [
+     -340,
+     340
+    ]
+   ],
+   "confidence": "estimate",
+   "note": "from a community driver for this arm; not confirmed on this controller. The arm here has already held J5 = -101, outside this set."
+  },
+  "first_scripts": {
+   "values": [
+    [
+     -172,
+     172
+    ],
+    [
+     -60,
+     60
+    ],
+    [
+     -60,
+     80
+    ],
+    [
+     -180,
+     180
+    ],
+    [
+     -100,
+     100
+    ],
+    [
+     -180,
+     180
+    ]
+   ],
+   "confidence": "estimate",
+   "note": "cautious limits in the first test scripts; too tight for cell work (J2 has been at -74)."
+  }
+ },
+ "max_speed_deg_s": {
+  "values": [
+   220.8,
+   270.0,
+   375.0,
+   308.0,
+   300.0,
+   342.0
+  ],
+  "confidence": "datasheet"
+ },
+ "singularities": {
+  "wrist": "J5 = 0: keep |J5| >= 15",
+  "shoulder": "wrist centre on the J1 axis: keep it 60 mm or more out",
+  "elbow": "arm straight: keep the J3-to-wrist line 8 deg or more off the upper arm line"
+ },
+ "flange_frame_at_zero": {
+  "origin": [
+   531.0,
+   -0.29,
+   837.0
+  ],
+  "x_axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "y_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "z_axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "note": "see flange-frame.md"
+ },
+ "links": [
+  {
+   "link": "base",
+   "moves_with": [],
+   "primitives": [
+    {
+     "type": "cyl",
+     "name": "base_column",
+     "p0": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "length": 300,
+     "dia": 230
+    }
+   ]
+  },
+  {
+   "link": "shoulder",
+   "moves_with": [
+    "J1"
+   ],
+   "primitives": [
+    {
+     "type": "cyl",
+     "name": "turret",
+     "p0": [
+      0,
+      0,
+      300
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "length": 90,
+     "dia": 230
+    },
+    {
+     "type": "cyl",
+     "name": "j2_housing",
+     "p0": [
+      49.94,
+      -120.29,
+      444.5
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "length": 240,
+     "dia": 170
+    }
+   ]
+  },
+  {
+   "link": "upper_arm",
+   "moves_with": [
+    "J1",
+    "J2"
+   ],
+   "primitives": [
+    {
+     "type": "box",
+     "name": "upper_arm",
+     "lo": [
+      -10.060000000000002,
+      -60.29,
+      444.5
+     ],
+     "hi": [
+      109.94,
+      59.71,
+      794.49
+     ]
+    }
+   ]
+  },
+  {
+   "link": "forearm",
+   "moves_with": [
+    "J1",
+    "J2",
+    "J3"
+   ],
+   "primitives": [
+    {
+     "type": "cyl",
+     "name": "j3_housing",
+     "p0": [
+      49.94,
+      -100.29,
+      794.49
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "length": 200,
+     "dia": 150
+    },
+    {
+     "type": "cyl",
+     "name": "forearm_rear",
+     "p0": [
+      -80.06,
+      -0.29,
+      837.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "length": 130,
+     "dia": 110
+    },
+    {
+     "type": "cyl",
+     "name": "forearm_fixed",
+     "p0": [
+      49.94,
+      -0.29,
+      837.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "length": 150,
+     "dia": 110
+    }
+   ]
+  },
+  {
+   "link": "forearm_roll",
+   "moves_with": [
+    "J1",
+    "J2",
+    "J3",
+    "J4"
+   ],
+   "primitives": [
+    {
+     "type": "cyl",
+     "name": "forearm_tube",
+     "p0": [
+      199.94,
+      -0.29,
+      837.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "length": 214.06,
+     "dia": 90
+    },
+    {
+     "type": "cyl",
+     "name": "j5_housing",
+     "p0": [
+      414.0,
+      -55.29,
+      837.0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "length": 110,
+     "dia": 90
+    }
+   ]
+  },
+  {
+   "link": "wrist",
+   "moves_with": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5"
+   ],
+   "primitives": [
+    {
+     "type": "cyl",
+     "name": "wrist_body",
+     "p0": [
+      414.0,
+      -0.29,
+      837.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "length": 105.0,
+     "dia": 80
+    }
+   ]
+  },
+  {
+   "link": "flange",
+   "moves_with": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "primitives": [
+    {
+     "type": "cyl",
+     "name": "flange_disc",
+     "p0": [
+      519.0,
+      -0.29,
+      837.0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "length": 12,
+     "dia": 63
+    }
+   ]
+  }
+ ],
+ "check_poses": [
+  {
+   "joints_deg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "flange_xyzuvw": [
+    531.0,
+    -0.29,
+    837.0,
+    -180.0,
+    90.0,
+    -180.0
+   ],
+   "flange_x_axis_world": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "flange_z_axis_world": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "joints_deg": [
+    0,
+    0,
+    0,
+    0,
+    -90,
+    0
+   ],
+   "flange_xyzuvw": [
+    414.0,
+    -0.29,
+    720.0,
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "flange_x_axis_world": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "flange_z_axis_world": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "joints_deg": [
+    0,
+    0,
+    0,
+    0,
+    -90,
+    30
+   ],
+   "flange_xyzuvw": [
+    414.0,
+    -0.29,
+    720.0,
+    -180.0,
+    0.0,
+    150.0
+   ],
+   "flange_x_axis_world": [
+    -0.866,
+    0.5,
+    -0.0
+   ],
+   "flange_z_axis_world": [
+    0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "joints_deg": [
+    0,
+    0,
+    0,
+    30,
+    -90,
+    0
+   ],
+   "flange_xyzuvw": [
+    414.0,
+    58.21,
+    735.675,
+    150.0,
+    0.0,
+    -180.0
+   ],
+   "flange_x_axis_world": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "flange_z_axis_world": [
+    0.0,
+    0.5,
+    -0.866
+   ]
+  },
+  {
+   "joints_deg": [
+    30,
+    -20,
+    10,
+    0,
+    -60,
+    0
+   ],
+   "flange_xyzuvw": [
+    498.604,
+    287.534,
+    642.085,
+    -180.0,
+    20.0,
+    -150.0
+   ],
+   "flange_x_axis_world": [
+    -0.8138,
+    -0.4698,
+    -0.342
+   ],
+   "flange_z_axis_world": [
+    0.2962,
+    0.171,
+    -0.9397
+   ]
+  },
+  {
+   "joints_deg": [
+    -90.48558,
+    -74.118004,
+    6.321222,
+    0.004034,
+    -40.115376,
+    0.071247
+   ],
+   "flange_xyzuvw": [
+    -4.755,
+    -527.498,
+    107.948,
+    -179.979,
+    -17.912,
+    89.436
+   ],
+   "flange_x_axis_world": [
+    0.0094,
+    0.9515,
+    0.3076
+   ],
+   "flange_z_axis_world": [
+    0.0027,
+    0.3075,
+    -0.9515
+   ],
+   "measured_on_arm": [
+    -4.757307,
+    -527.500488,
+    107.950806,
+    -179.978577,
+    -17.912151,
+    89.43631
+   ]
+  }
+ ],
+ "reach": {
+  "wrist_centre_max_radius_from_j2": 716.5,
+  "note": "the flange origin is a further 117 mm out along the flange axis"
+ }
+}
